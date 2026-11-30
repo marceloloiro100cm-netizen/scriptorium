@@ -35,7 +35,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -q "PyMuPDF>=2.1,<3"
       - run: python scripts/corpus_build.py --out /tmp/corpus-build --per-query 25 --keep-per-query 4
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: corpus-candidatos
           path: /tmp/corpus-build
@@ -88,7 +88,7 @@ jobs:
           for f in /tmp/resultado.json /tmp/resultado-bge.json /tmp/docling.json; do
             if [ -f "$f" ]; then echo "RESULTADO_JSON $f"; python3 -c "import json,sys; print(json.dumps(json.load(open('$f')), ensure_ascii=False))"; fi
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: resultados-avaliacao
